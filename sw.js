@@ -1,4 +1,4 @@
-const CACHE = 'dailyenergy-v1';
+const CACHE = 'dailyenergy-v2';
 const FILES = ['./', 'index.html', 'tailwind.css', 'chart.umd.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
