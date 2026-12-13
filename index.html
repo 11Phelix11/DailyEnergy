@@ -1183,6 +1183,26 @@
             addItemsToDiary(mealDraft, document.getElementById('mb-meal').value);
         }
         function mbAddSaved(i) { addItemsToDiary(savedMeals[i].items, document.getElementById('mb-meal').value); }
+        const dayKey = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        let diaryDay = dayKey(new Date());
+        let diaryHistory = [];
+        function rolloverDay() {
+            const today = dayKey(new Date());
+            if (today === diaryDay) return false;
+            if (state.foodLog.length) {
+                const t = state.foodLog.reduce((a, e) => ({ k: a.k + e.kcal, c: a.c + e.carbs, p: a.p + e.protein, f: a.f + e.fat }), { k: 0, c: 0, p: 0, f: 0 });
+                diaryHistory.push({ date: diaryDay, kcal: Math.round(t.k), carbs: Math.round(t.c), protein: Math.round(t.p), fat: Math.round(t.f), items: state.foodLog.length });
+                diaryHistory = diaryHistory.slice(-60);
+            }
+            state.foodLog = [];
+            diaryDay = today;
+            renderFoodLog(); updateDailyProgress(); updateEnvironmentalImpact();
+            if (state.chartMode === 'intake') updateChart();
+            return true;
+        }
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) rolloverDay(); });
+        window.addEventListener('focus', rolloverDay);
+        setInterval(rolloverDay, 60000);
         const STORE_KEY = 'nutricrea-v2';
         const makeEntry = (id, grams, meal) => {
             const food = CREA_DATABASE.find(f => f.id === id); if (!food) return null;
@@ -1196,7 +1216,8 @@
                 localStorage.setItem(STORE_KEY, JSON.stringify({
                     gender: state.gender, age: state.age, height: state.height, weight: state.weight,
                     activityFactor: state.activityFactor, goalAdj: state.goalAdj,
-                    log: state.foodLog.map(e => ({ id: e.food.id, grams: e.grams, meal: e.meal }))
+                    log: state.foodLog.map(e => ({ id: e.food.id, grams: e.grams, meal: e.meal })),
+                    day: diaryDay, history: diaryHistory
                 }));
             } catch (e) {}
         }
@@ -1204,6 +1225,8 @@
             let d = null;
             try { d = JSON.parse(localStorage.getItem(STORE_KEY)); } catch (e) {}
             if (!d) return;
+            diaryHistory = Array.isArray(d.history) ? d.history : [];
+            diaryDay = d.day || dayKey(new Date(Date.now() - 864e5));
             state.foodLog = (d.log || []).map(l => makeEntry(l.id, l.grams, l.meal)).filter(Boolean);
             const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
             ['age', 'height', 'weight'].forEach(k => { if (d[k]) { state[k] = d[k]; set('slider-' + k, d[k]); set('input-' + k, d[k]); } });
@@ -1211,6 +1234,7 @@
             state.goalAdj = d.goalAdj || 0; set('select-goal', state.goalAdj);
             if (d.gender) setGender(d.gender);
             renderFoodLog();
+            rolloverDay();
         }
         function injectGoal() {
             const sel = document.getElementById('select-activity');
