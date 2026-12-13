@@ -76,7 +76,7 @@
             </div>
             <div class="flex items-center gap-2 text-xs bg-sage-100 text-sage-800 px-3 py-1.5 rounded-full font-medium">
                 <span class="w-2 h-2 rounded-full bg-sage-600 animate-pulse"></span>
-                Valori di riferimento ispirati a LARN e tabelle CREA (174 alimenti)
+                Valori di riferimento ispirati a LARN e tabelle CREA (238 alimenti)
             </div>
         </div>
     </header>
@@ -351,6 +351,7 @@
                         <button type="button" onclick="filterByCategory('Legumi e Frutta Secca')" class="cat-pill text-[11px] font-medium px-2.5 py-1 rounded-lg bg-sage-100 text-sage-800 hover:bg-sage-200 transition-colors">Legumi/Semi</button>
                         <button type="button" onclick="filterByCategory('Grassi e Condimenti')" class="cat-pill text-[11px] font-medium px-2.5 py-1 rounded-lg bg-sage-100 text-sage-800 hover:bg-sage-200 transition-colors">Grassi e Condimenti</button>
                         <button type="button" onclick="filterByCategory('Dolci e Bevande')" class="cat-pill text-[11px] font-medium px-2.5 py-1 rounded-lg bg-sage-100 text-sage-800 hover:bg-sage-200 transition-colors">Dolci e Bevande</button>
+                        <button type="button" onclick="filterByCategory('Piatti Composti')" class="cat-pill text-[11px] font-medium px-2.5 py-1 rounded-lg bg-sage-100 text-sage-800 hover:bg-sage-200 transition-colors">Piatti Composti</button>
                     </div>
 
                     <!-- Lista Risultati Dropdown / Scrollable -->
@@ -437,11 +438,14 @@
 <p class="text-xs text-slate-500">Metti insieme più ingredienti, salva il pasto per riusarlo e aggiungilo al diario con un solo clic.</p></div>
 <div class="grid grid-cols-1 gap-6">
 <div class="min-w-0">
+<input id="mb-search" type="search" placeholder="Cerca un alimento (es. minestrone, pollo, mela…)" autocomplete="off" class="w-full rounded-xl border border-sage-200 px-3 py-2.5 text-sm">
+<p id="mb-count" class="text-[11px] text-slate-500 mt-1 mb-2"></p>
 <div class="grid grid-cols-12 gap-2">
 <select id="mb-food" class="col-span-12 sm:col-span-7 rounded-xl border border-sage-200 bg-white px-3 py-2.5 text-sm"></select>
 <input id="mb-grams" type="number" min="1" value="100" class="col-span-6 sm:col-span-2 rounded-xl border border-sage-200 px-3 py-2.5 text-sm" aria-label="Grammi">
 <button type="button" onclick="mbAdd()" class="col-span-6 sm:col-span-3 text-sm font-semibold rounded-xl bg-sage-600 text-white hover:bg-sage-700 transition-colors px-3 py-2.5">+ Aggiungi</button>
 </div>
+<p class="mt-2 text-[11px] text-slate-500">I piatti composti (minestrone, lasagne…) hanno valori medi indicativi: le ricette reali variano.</p>
 <ul id="mb-draft-list" class="mt-4 divide-y divide-sage-100 text-sm"></ul>
 <div id="mb-draft-totals" class="mt-3 text-xs text-slate-600"></div>
 <div class="mt-4 grid grid-cols-12 gap-2">
@@ -901,7 +905,71 @@
             { id: "ALM171", name: "Cola", category: "Dolci e Bevande", kcal: 37, carbs: 9, protein: 0, fat: 0, water: 15, co2: 0.05 },
             { id: "ALM172", name: "Succo d'arancia", category: "Dolci e Bevande", kcal: 43, carbs: 10, protein: 0.7, fat: 0.2, water: 50, co2: 0.05 },
             { id: "ALM173", name: "Bevanda di mandorla", category: "Dolci e Bevande", kcal: 24, carbs: 3, protein: 0.6, fat: 1.1, water: 30, co2: 0.07 },
-            { id: "ALM174", name: "Bevanda di avena", category: "Dolci e Bevande", kcal: 46, carbs: 6.5, protein: 1, fat: 1.5, water: 17, co2: 0.09 }
+            { id: "ALM174", name: "Bevanda di avena", category: "Dolci e Bevande", kcal: 46, carbs: 6.5, protein: 1, fat: 1.5, water: 17, co2: 0.09 },
+            { id: "ALM175", name: "Pasta di semola (cotta)", category: "Cereali e Derivati", kcal: 158, carbs: 31, protein: 5.5, fat: 0.9, water: 83, co2: 0.07 },
+            { id: "ALM176", name: "Riso (bollito)", category: "Cereali e Derivati", kcal: 130, carbs: 28, protein: 2.7, fat: 0.3, water: 90, co2: 0.15 },
+            { id: "ALM177", name: "Patate lesse", category: "Cereali e Derivati", kcal: 80, carbs: 18, protein: 2, fat: 0.1, water: 25, co2: 0.04 },
+            { id: "ALM178", name: "Polenta (cotta)", category: "Cereali e Derivati", kcal: 70, carbs: 15, protein: 1.6, fat: 0.4, water: 30, co2: 0.04 },
+            { id: "ALM179", name: "Pane di segale", category: "Cereali e Derivati", kcal: 250, carbs: 48, protein: 8, fat: 1.8, water: 140, co2: 0.17 },
+            { id: "ALM180", name: "Focaccia", category: "Cereali e Derivati", kcal: 290, carbs: 44, protein: 7, fat: 10, water: 130, co2: 0.22 },
+            { id: "ALM181", name: "Pancetta", category: "Carni e Pesce", kcal: 400, carbs: 0.5, protein: 13, fat: 38, water: 600, co2: 1.00 },
+            { id: "ALM182", name: "Wurstel", category: "Carni e Pesce", kcal: 280, carbs: 2, protein: 12, fat: 25, water: 500, co2: 0.80 },
+            { id: "ALM183", name: "Salmone affumicato", category: "Carni e Pesce", kcal: 160, carbs: 0, protein: 25, fat: 7, water: 360, co2: 0.65 },
+            { id: "ALM184", name: "Acciughe sott'olio", category: "Carni e Pesce", kcal: 175, carbs: 0, protein: 25, fat: 8, water: 300, co2: 0.50 },
+            { id: "ALM185", name: "Polpo", category: "Carni e Pesce", kcal: 57, carbs: 2, protein: 10, fat: 1, water: 250, co2: 0.50 },
+            { id: "ALM186", name: "Seppie", category: "Carni e Pesce", kcal: 72, carbs: 1, protein: 14, fat: 1.5, water: 250, co2: 0.55 },
+            { id: "ALM187", name: "Vongole", category: "Carni e Pesce", kcal: 72, carbs: 2.5, protein: 12, fat: 1.5, water: 150, co2: 0.15 },
+            { id: "ALM188", name: "Formaggio spalmabile", category: "Latticini e Uova", kcal: 250, carbs: 3.5, protein: 6, fat: 23, water: 380, co2: 1.00 },
+            { id: "ALM189", name: "Taleggio", category: "Latticini e Uova", kcal: 315, carbs: 0, protein: 19, fat: 26, water: 450, co2: 1.20 },
+            { id: "ALM190", name: "Fontina", category: "Latticini e Uova", kcal: 343, carbs: 0, protein: 24, fat: 27, water: 450, co2: 1.30 },
+            { id: "ALM191", name: "Burrata", category: "Latticini e Uova", kcal: 330, carbs: 1.5, protein: 14, fat: 30, water: 380, co2: 1.10 },
+            { id: "ALM192", name: "Mandarini (clementine)", category: "Frutta e Verdura", kcal: 37, carbs: 8, protein: 0.8, fat: 0.2, water: 50, co2: 0.05 },
+            { id: "ALM193", name: "Cavolini di Bruxelles", category: "Frutta e Verdura", kcal: 40, carbs: 4, protein: 4, fat: 0.4, water: 35, co2: 0.04 },
+            { id: "ALM194", name: "Barbabietola rossa", category: "Frutta e Verdura", kcal: 36, carbs: 7, protein: 1.6, fat: 0.1, water: 30, co2: 0.03 },
+            { id: "ALM195", name: "Porri", category: "Frutta e Verdura", kcal: 28, carbs: 4, protein: 2, fat: 0.3, water: 30, co2: 0.03 },
+            { id: "ALM196", name: "Uvetta sultanina", category: "Frutta e Verdura", kcal: 300, carbs: 79, protein: 3, fat: 0.5, water: 250, co2: 0.12 },
+            { id: "ALM197", name: "Tempeh", category: "Legumi e Frutta Secca", kcal: 190, carbs: 9, protein: 19, fat: 11, water: 290, co2: 0.20 },
+            { id: "ALM198", name: "Olive nere", category: "Grassi e Condimenti", kcal: 140, carbs: 2, protein: 1.5, fat: 13, water: 300, co2: 0.25 },
+            { id: "ALM199", name: "Cappuccino", category: "Dolci e Bevande", kcal: 40, carbs: 3.5, protein: 2.1, fat: 2, water: 150, co2: 0.12 },
+            { id: "ALM200", name: "Frollini", category: "Dolci e Bevande", kcal: 440, carbs: 70, protein: 7, fat: 15, water: 140, co2: 0.30 },
+            { id: "ALM201", name: "Pandoro", category: "Dolci e Bevande", kcal: 400, carbs: 58, protein: 7, fat: 16, water: 140, co2: 0.30 },
+            { id: "ALM202", name: "Prosecco", category: "Dolci e Bevande", kcal: 70, carbs: 2, protein: 0.2, fat: 0, water: 70, co2: 0.15 },
+            { id: "ALM203", name: "Limonata", category: "Dolci e Bevande", kcal: 40, carbs: 10, protein: 0, fat: 0, water: 15, co2: 0.05 },
+            { id: "ALM204", name: "Cola zero", category: "Dolci e Bevande", kcal: 0, carbs: 0, protein: 0, fat: 0, water: 15, co2: 0.04 },
+            { id: "ALM205", name: "Minestrone di verdure", category: "Piatti Composti", kcal: 35, carbs: 5.5, protein: 1.6, fat: 0.8, water: 60, co2: 0.05 },
+            { id: "ALM206", name: "Passato di verdure", category: "Piatti Composti", kcal: 40, carbs: 6, protein: 1.5, fat: 1.2, water: 55, co2: 0.05 },
+            { id: "ALM207", name: "Zuppa di legumi", category: "Piatti Composti", kcal: 90, carbs: 13, protein: 5.5, fat: 1.8, water: 100, co2: 0.12 },
+            { id: "ALM208", name: "Pasta e fagioli", category: "Piatti Composti", kcal: 105, carbs: 17, protein: 4.5, fat: 2.2, water: 90, co2: 0.12 },
+            { id: "ALM209", name: "Pasta al pomodoro (condita)", category: "Piatti Composti", kcal: 150, carbs: 28, protein: 5, fat: 2.5, water: 85, co2: 0.10 },
+            { id: "ALM210", name: "Pasta al ragù", category: "Piatti Composti", kcal: 170, carbs: 22, protein: 8, fat: 5.5, water: 250, co2: 0.45 },
+            { id: "ALM211", name: "Pasta alla carbonara", category: "Piatti Composti", kcal: 195, carbs: 22, protein: 9, fat: 8, water: 200, co2: 0.30 },
+            { id: "ALM212", name: "Pasta al pesto", category: "Piatti Composti", kcal: 195, carbs: 27, protein: 6, fat: 7, water: 100, co2: 0.20 },
+            { id: "ALM213", name: "Pasta tonno e pomodoro", category: "Piatti Composti", kcal: 160, carbs: 23, protein: 8, fat: 4, water: 120, co2: 0.25 },
+            { id: "ALM214", name: "Lasagne al forno", category: "Piatti Composti", kcal: 165, carbs: 15, protein: 8.5, fat: 8, water: 300, co2: 0.55 },
+            { id: "ALM215", name: "Risotto ai funghi", category: "Piatti Composti", kcal: 135, carbs: 23, protein: 3, fat: 3.5, water: 90, co2: 0.12 },
+            { id: "ALM216", name: "Risotto alla milanese", category: "Piatti Composti", kcal: 150, carbs: 24, protein: 3.5, fat: 4.5, water: 100, co2: 0.18 },
+            { id: "ALM217", name: "Gnocchi al pomodoro", category: "Piatti Composti", kcal: 130, carbs: 25, protein: 3.5, fat: 2, water: 40, co2: 0.10 },
+            { id: "ALM218", name: "Tortellini in brodo", category: "Piatti Composti", kcal: 70, carbs: 9, protein: 4, fat: 2, water: 90, co2: 0.15 },
+            { id: "ALM219", name: "Insalata mista", category: "Piatti Composti", kcal: 18, carbs: 3, protein: 1.2, fat: 0.2, water: 28, co2: 0.04 },
+            { id: "ALM220", name: "Insalata di riso", category: "Piatti Composti", kcal: 150, carbs: 22, protein: 4, fat: 5, water: 100, co2: 0.20 },
+            { id: "ALM221", name: "Insalata caprese", category: "Piatti Composti", kcal: 180, carbs: 3, protein: 12, fat: 13, water: 250, co2: 0.70 },
+            { id: "ALM222", name: "Frittata", category: "Piatti Composti", kcal: 180, carbs: 1, protein: 11, fat: 14, water: 250, co2: 0.50 },
+            { id: "ALM223", name: "Parmigiana di melanzane", category: "Piatti Composti", kcal: 150, carbs: 6, protein: 7, fat: 11, water: 150, co2: 0.40 },
+            { id: "ALM224", name: "Polpette di carne", category: "Piatti Composti", kcal: 220, carbs: 8, protein: 15, fat: 14, water: 700, co2: 1.50 },
+            { id: "ALM225", name: "Cotoletta alla milanese", category: "Piatti Composti", kcal: 270, carbs: 13, protein: 23, fat: 14, water: 800, co2: 1.60 },
+            { id: "ALM226", name: "Pollo arrosto con patate", category: "Piatti Composti", kcal: 150, carbs: 8, protein: 14, fat: 7, water: 300, co2: 0.40 },
+            { id: "ALM227", name: "Spezzatino con patate", category: "Piatti Composti", kcal: 130, carbs: 6, protein: 12, fat: 6, water: 700, co2: 1.30 },
+            { id: "ALM228", name: "Pesce al forno con patate", category: "Piatti Composti", kcal: 110, carbs: 8, protein: 12, fat: 3, water: 250, co2: 0.40 },
+            { id: "ALM229", name: "Cheeseburger (panino)", category: "Piatti Composti", kcal: 250, carbs: 26, protein: 13, fat: 11, water: 600, co2: 1.00 },
+            { id: "ALM230", name: "Panino prosciutto e formaggio", category: "Piatti Composti", kcal: 270, carbs: 32, protein: 13, fat: 9, water: 300, co2: 0.50 },
+            { id: "ALM231", name: "Sushi misto", category: "Piatti Composti", kcal: 145, carbs: 28, protein: 6, fat: 1.5, water: 150, co2: 0.40 },
+            { id: "ALM232", name: "Patate al forno", category: "Piatti Composti", kcal: 110, carbs: 18, protein: 2.5, fat: 3.5, water: 35, co2: 0.08 },
+            { id: "ALM233", name: "Patate fritte", category: "Piatti Composti", kcal: 280, carbs: 36, protein: 3.5, fat: 14, water: 50, co2: 0.20 },
+            { id: "ALM234", name: "Verdure grigliate", category: "Piatti Composti", kcal: 45, carbs: 4, protein: 1.5, fat: 2.5, water: 35, co2: 0.05 },
+            { id: "ALM235", name: "Verdure miste bollite", category: "Piatti Composti", kcal: 35, carbs: 5, protein: 2, fat: 0.5, water: 30, co2: 0.05 },
+            { id: "ALM236", name: "Tiramisù", category: "Piatti Composti", kcal: 280, carbs: 28, protein: 5, fat: 16, water: 200, co2: 0.50 },
+            { id: "ALM237", name: "Torta di mele", category: "Piatti Composti", kcal: 250, carbs: 38, protein: 3.5, fat: 10, water: 100, co2: 0.25 },
+            { id: "ALM238", name: "Crostata alla marmellata", category: "Piatti Composti", kcal: 380, carbs: 60, protein: 4, fat: 14, water: 130, co2: 0.30 }
         ];
 
         // =========================================================================
@@ -1108,10 +1176,22 @@
         }
         const mbLine = t => `${Math.round(t.kcal)} kcal · C ${t.c.toFixed(0)} g · P ${t.p.toFixed(0)} g · G ${t.f.toFixed(0)} g`;
         function saveMeals() { try { localStorage.setItem(MEALS_KEY, JSON.stringify(savedMeals)); } catch (e) {} }
+        const normTxt = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        function fillFoodSelect(q) {
+            const sel = document.getElementById('mb-food');
+            const words = normTxt(q || '').trim().split(/\s+/).filter(Boolean);
+            const list = CREA_DATABASE.filter(f => { const n = normTxt(f.name + ' ' + f.category); return words.every(w => n.includes(w)); });
+            const cats = [...new Set(list.map(f => f.category))];
+            sel.innerHTML = list.length ? cats.map(c => `<optgroup label="${c}">` + list.filter(f => f.category === c).map(f => `<option value="${f.id}">${f.name}</option>`).join('') + '</optgroup>').join('') : '<option value="">Nessun risultato</option>';
+            const cnt = document.getElementById('mb-count');
+            if (cnt) cnt.textContent = words.length ? (list.length ? (list.length === 1 ? '1 risultato' : `${list.length} risultati`) : 'Nessun alimento trovato') : `${CREA_DATABASE.length} alimenti disponibili`;
+        }
         function initMealBuilder() {
             const sel = document.getElementById('mb-food'); if (!sel) return;
-            const cats = [...new Set(CREA_DATABASE.map(f => f.category))];
-            sel.innerHTML = cats.map(c => `<optgroup label="${c}">` + CREA_DATABASE.filter(f => f.category === c).map(f => `<option value="${f.id}">${f.name}</option>`).join('') + '</optgroup>').join('');
+            fillFoodSelect('');
+            const si = document.getElementById('mb-search');
+            si.addEventListener('input', () => fillFoodSelect(si.value));
+            si.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); document.getElementById('mb-grams').focus(); document.getElementById('mb-grams').select(); } });
             let stored = null; try { stored = localStorage.getItem(MEALS_KEY); } catch (e) {}
             if (stored) { try { savedMeals = JSON.parse(stored) || []; } catch (e) { savedMeals = []; } }
             else {
@@ -1126,6 +1206,7 @@
         }
         function mbAdd() {
             const id = document.getElementById('mb-food').value;
+            if (!id) { showToast('Scegli un alimento dall’elenco.'); return; }
             const g = parseFloat(document.getElementById('mb-grams').value);
             if (!(g > 0)) { showToast('Inserisci una quantità valida in grammi.'); return; }
             const ex = mealDraft.find(i => i.id === id);
